@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - AZURE_TENANT_ID=${AZURE_TENANT_ID:-}
+      - AZURE_CLIENT_ID=${AZURE_CLIENT_ID:-}
+      - AZURE_CLIENT_SECRET=${AZURE_CLIENT_SECRET:-}
+      - SECRET_KEY=${SECRET_KEY:-dev-secret-change-me}
+      - LLM_PROVIDER=${LLM_PROVIDER:-ollama}
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - CHROMA_HOST=chromadb
+      - CHROMA_PORT=8100
+      - CORS_ORIGINS=http://localhost:3000
+      - MOCK_AUTH=true
+    depends_on:
+      - chromadb
+      - ollama
+    networks:
+      - hivecore
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:8000
+      - REACT_APP_AZURE_TENANT_ID=${AZURE_TENANT_ID:-}
+      - REACT_APP_AZURE_CLIENT_ID=${AZURE_CLIENT_ID:-}
+    depends_on:
+      - backend
+    networks:
+      - hivecore
+
+  chromadb:
+    image: chromadb/chroma:latest
+    ports:
+      - "8100:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+    networks:
+      - hivecore
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - hivecore
+
+volumes:
+  chroma_data:
+  ollama_data:
+
+networks:
+  hivecore:
+    driver: bridge
