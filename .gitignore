@@ -1,51 +1,36 @@
-# Python
-__pycache__/
-*.py[cod]
-*.so
-.Python
-venv/
-env/
-*.egg-info/
-dist/
-build/
-
-# Node
+# Dependencies
 node_modules/
-npm-debug.log*
-build/
-.pnp/
+package-lock.json
 
-# Environment
+# Build output
+build/
+dist/
+
+# Environment (NEVER commit secrets)
 .env
 .env.local
-.env.*.local
+.env.production
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
 
 # IDE
 .vscode/
 .idea/
 *.swp
 
-# OS
-.DS_Store
-Thumbs.db
-
 # Docker
-docker-compose.override.yml
+*.log
 
-# Data
-*.db
-*.sqlite3
-chroma_data/
-ollama_data/
-
-# Secrets
-*.pem
-*.key
-
-# Test
-.pytest_cache/
+# Test coverage
 htmlcov/
 .coverage
-
-# Build instructions (not for the repo)
-COMMIT_PLAN.md
+.pytest_cache/
