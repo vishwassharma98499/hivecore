@@ -108,6 +108,20 @@ export const AuthProvider = ({ children }) => {
     } catch {}
   }, [activeWorkspace]);
 
+  const createWorkspace = useCallback(async (data) => {
+    try {
+      const newWs = isDemoMode
+        ? await demoService.createWorkspace(data)
+        : await api.createWorkspace(data);
+      await loadWorkspaces();
+      // Auto-switch to the new workspace
+      setActiveWorkspace(newWs);
+      return newWs;
+    } catch (err) {
+      throw err;
+    }
+  }, [loadWorkspaces]);
+
   useEffect(() => {
     const init = async () => {
       if (isDemoMode) {
@@ -150,6 +164,7 @@ export const AuthProvider = ({ children }) => {
     activeWorkspace,
     setActiveWorkspace,
     loadWorkspaces,
+    createWorkspace,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

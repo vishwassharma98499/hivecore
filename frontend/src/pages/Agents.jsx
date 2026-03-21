@@ -21,7 +21,6 @@ const Agents = () => {
   const [runLoading, setRunLoading] = useState(false);
   const [error, setError] = useState('');
 
-  // Create form state
   const [formName, setFormName] = useState('');
   const [formPrompt, setFormPrompt] = useState('');
   const [formTools, setFormTools] = useState(['search_knowledge_base']);
@@ -129,9 +128,8 @@ const Agents = () => {
 
       {error && <div style={styles.alert}>{error}</div>}
 
-      {/* Create Form */}
       {showCreate && (
-        <div className="card" style={{ marginBottom: '1.5rem' }}>
+        <div className="card" style={{ marginBottom: 'var(--sp-6)' }}>
           <h3 style={styles.formTitle}>Create Agent</h3>
           <div style={styles.form}>
             <div style={styles.field}>
@@ -178,9 +176,8 @@ const Agents = () => {
         </div>
       )}
 
-      {/* Agent Run Modal */}
       {runningAgent && (
-        <div className="card" style={{ marginBottom: '1.5rem' }}>
+        <div className="card" style={{ marginBottom: 'var(--sp-6)' }}>
           <div style={styles.runHeader}>
             <h3 style={styles.formTitle}>Run: {runningAgent.name}</h3>
             <button
@@ -233,7 +230,6 @@ const Agents = () => {
         </div>
       )}
 
-      {/* Agent List */}
       {agents.length === 0 && !showCreate ? (
         <div style={styles.empty} className="card">
           <div style={styles.emptyIcon}>⚙</div>
@@ -264,41 +260,42 @@ const styles = {
     height: '60vh',
   },
   alert: {
-    padding: '0.6rem 1rem',
-    backgroundColor: '#fde8e8',
-    color: '#d13438',
-    borderRadius: '6px',
-    marginBottom: '1rem',
-    fontSize: '0.88rem',
+    padding: '0.5rem 1rem',
+    backgroundColor: 'var(--c-danger-bg)',
+    color: 'var(--c-danger)',
+    borderRadius: 'var(--radius-sm)',
+    marginBottom: 'var(--sp-4)',
+    fontSize: 'var(--text-base)',
+    fontWeight: '500',
   },
   formTitle: {
-    fontSize: '1.05rem',
+    fontSize: 'var(--text-lg)',
     fontWeight: '700',
-    marginBottom: '1rem',
-    color: '#1a1a2e',
+    marginBottom: 'var(--sp-4)',
+    color: 'var(--c-text)',
   },
   form: {
     display: 'flex',
     flexDirection: 'column',
-    gap: '1rem',
+    gap: 'var(--sp-4)',
   },
   field: {
     display: 'flex',
     flexDirection: 'column',
-    gap: '0.3rem',
+    gap: 'var(--sp-1)',
   },
   toolGrid: {
     display: 'flex',
     flexDirection: 'column',
-    gap: '0.4rem',
+    gap: 'var(--sp-2)',
   },
   toolCheckbox: {
     display: 'flex',
     alignItems: 'center',
-    gap: '0.5rem',
-    fontSize: '0.88rem',
+    gap: 'var(--sp-2)',
+    fontSize: 'var(--text-base)',
     cursor: 'pointer',
-    color: '#444',
+    color: 'var(--c-text-secondary)',
   },
   runHeader: {
     display: 'flex',
@@ -309,74 +306,76 @@ const styles = {
     background: 'none',
     border: 'none',
     fontSize: '1rem',
-    color: '#999',
+    color: 'var(--c-text-muted)',
     cursor: 'pointer',
+    padding: '0.25rem',
+    borderRadius: 'var(--radius-sm)',
   },
   runInput: {
     display: 'flex',
-    gap: '0.5rem',
-    marginBottom: '1rem',
+    gap: 'var(--sp-2)',
+    marginBottom: 'var(--sp-4)',
   },
   runResult: {
-    borderTop: '1px solid #f0f0f0',
-    paddingTop: '1rem',
+    borderTop: '1px solid var(--c-border-light)',
+    paddingTop: 'var(--sp-4)',
   },
   resultSection: {
-    marginBottom: '1rem',
+    marginBottom: 'var(--sp-4)',
   },
   resultText: {
-    marginTop: '0.4rem',
-    fontSize: '0.9rem',
-    lineHeight: '1.55',
-    color: '#333',
+    marginTop: 'var(--sp-2)',
+    fontSize: 'var(--text-base)',
+    lineHeight: '1.6',
+    color: 'var(--c-text)',
     whiteSpace: 'pre-wrap',
   },
   toolCall: {
-    marginTop: '0.5rem',
-    padding: '0.6rem 0.8rem',
-    backgroundColor: '#f8f9fa',
-    borderRadius: '6px',
-    borderLeft: '3px solid #0078d4',
+    marginTop: 'var(--sp-2)',
+    padding: '0.5rem 0.75rem',
+    backgroundColor: 'var(--c-surface-raised)',
+    borderRadius: 'var(--radius-sm)',
+    borderLeft: '3px solid var(--c-primary)',
   },
   tcHeader: {
     display: 'flex',
     alignItems: 'center',
-    gap: '0.5rem',
-    marginBottom: '0.4rem',
+    gap: 'var(--sp-2)',
+    marginBottom: 'var(--sp-2)',
   },
   tcIter: {
-    fontSize: '0.72rem',
-    color: '#999',
+    fontSize: 'var(--text-xs)',
+    color: 'var(--c-text-muted)',
   },
   tcField: {
-    fontSize: '0.8rem',
-    color: '#555',
-    marginBottom: '0.2rem',
-    lineHeight: '1.4',
+    fontSize: 'var(--text-sm)',
+    color: 'var(--c-text-secondary)',
+    marginBottom: '0.125rem',
+    lineHeight: '1.5',
   },
   empty: {
     textAlign: 'center',
-    padding: '3rem 1.5rem',
+    padding: 'var(--sp-12) var(--sp-6)',
   },
   emptyIcon: {
     fontSize: '2.5rem',
-    marginBottom: '0.5rem',
+    marginBottom: 'var(--sp-2)',
     opacity: 0.5,
   },
   emptyText: {
-    fontSize: '1.05rem',
+    fontSize: 'var(--text-lg)',
     fontWeight: '600',
-    color: '#444',
-    margin: '0 0 0.3rem',
+    color: 'var(--c-text-secondary)',
+    margin: '0 0 0.25rem',
   },
   emptyHint: {
-    fontSize: '0.85rem',
-    color: '#999',
+    fontSize: 'var(--text-sm)',
+    color: 'var(--c-text-muted)',
   },
   agentGrid: {
     display: 'grid',
     gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
-    gap: '1rem',
+    gap: 'var(--sp-4)',
   },
 };
 

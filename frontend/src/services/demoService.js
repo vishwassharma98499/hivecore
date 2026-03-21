@@ -7,7 +7,8 @@
 export const isDemoMode =
   !process.env.REACT_APP_API_URL ||
   process.env.REACT_APP_API_URL === '' ||
-  (typeof window !== 'undefined' && window.location.hostname.includes('github.io'));
+  (typeof window !== 'undefined' && window.location.hostname.includes('github.io')) ||
+  (typeof window !== 'undefined' && window.location.hostname === 'localhost' && !process.env.REACT_APP_API_URL);
 
 // ── Sample Knowledge Base ────────────────────────────────────────────────────
 
@@ -169,6 +170,7 @@ export const DEMO_WORKSPACE = {
 
 let demoAgents = [...SAMPLE_AGENTS.map(a => ({ ...a, workspace_id: DEMO_WORKSPACE.id, owner_id: DEMO_USER.id }))];
 let demoChatHistory = [];
+let demoWorkspaces = [DEMO_WORKSPACE];
 
 export const demoService = {
   // Auth
@@ -176,8 +178,19 @@ export const demoService = {
   getProfile: async () => DEMO_USER,
 
   // Workspaces
-  listWorkspaces: async () => [DEMO_WORKSPACE],
-  createWorkspace: async (data) => ({ ...DEMO_WORKSPACE, id: 'ws-' + Date.now(), ...data, owner_id: DEMO_USER.id, created_at: new Date().toISOString(), updated_at: new Date().toISOString() }),
+  listWorkspaces: async () => demoWorkspaces,
+  createWorkspace: async (data) => {
+    const newWs = {
+      id: 'ws-' + Date.now(),
+      name: data.name || 'New Workspace',
+      description: data.description || '',
+      owner_id: DEMO_USER.id,
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    };
+    demoWorkspaces.push(newWs);
+    return newWs;
+  },
 
   // Documents
   listDocuments: async () => ({ documents: SAMPLE_DOCUMENTS.map(d => ({ ...d, workspace_id: DEMO_WORKSPACE.id })), total: SAMPLE_DOCUMENTS.length }),

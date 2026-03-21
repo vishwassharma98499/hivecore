@@ -1,8 +1,5 @@
 import React, { useState } from 'react';
 
-/**
- * Collapsible panel showing which documents contributed to a response.
- */
 const SourceCitations = ({ sources }) => {
   const [expanded, setExpanded] = useState(false);
 
@@ -37,49 +34,49 @@ const SourceCitations = ({ sources }) => {
 
 const styles = {
   container: {
-    margin: '0.5rem 0',
+    margin: 'var(--sp-2) 0',
   },
   toggle: {
     background: 'none',
     border: 'none',
-    color: '#0078d4',
-    fontSize: '0.82rem',
+    color: 'var(--c-primary)',
+    fontSize: 'var(--text-sm)',
     cursor: 'pointer',
-    padding: '0.2rem 0',
+    padding: '0.125rem 0',
     fontWeight: '600',
   },
   list: {
-    marginTop: '0.4rem',
+    marginTop: 'var(--sp-2)',
     display: 'flex',
     flexDirection: 'column',
-    gap: '0.5rem',
+    gap: 'var(--sp-2)',
   },
   item: {
-    padding: '0.6rem 0.8rem',
-    backgroundColor: '#f8f9fa',
-    borderRadius: '6px',
-    borderLeft: '3px solid #0078d4',
+    padding: '0.5rem 0.75rem',
+    backgroundColor: 'var(--c-surface-raised)',
+    borderRadius: 'var(--radius-sm)',
+    borderLeft: '3px solid var(--c-primary)',
   },
   itemHeader: {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: '0.3rem',
+    marginBottom: 'var(--sp-1)',
   },
   docName: {
-    fontSize: '0.8rem',
+    fontSize: 'var(--text-sm)',
     fontWeight: '600',
-    color: '#333',
+    color: 'var(--c-text)',
   },
   score: {
-    fontSize: '0.72rem',
-    color: '#0078d4',
+    fontSize: 'var(--text-xs)',
+    color: 'var(--c-primary)',
     fontWeight: '600',
   },
   text: {
-    fontSize: '0.78rem',
-    color: '#666',
-    lineHeight: '1.4',
+    fontSize: 'var(--text-xs)',
+    color: 'var(--c-text-secondary)',
+    lineHeight: '1.5',
     overflow: 'hidden',
     display: '-webkit-box',
     WebkitLineClamp: 3,

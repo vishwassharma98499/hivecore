@@ -86,7 +86,7 @@ const Documents = () => {
       {error && <div style={styles.alert}>{error}</div>}
       {success && <div style={styles.alertSuccess}>{success}</div>}
 
-      <div className="card" style={{ marginBottom: '1.5rem' }}>
+      <div className="card" style={{ marginBottom: 'var(--sp-6)' }}>
         <FileUpload onUpload={handleUpload} uploading={uploading} />
       </div>
 
@@ -133,61 +133,64 @@ const styles = {
     height: '60vh',
   },
   count: {
-    fontSize: '0.88rem',
-    color: '#666',
+    fontSize: 'var(--text-base)',
+    color: 'var(--c-text-muted)',
     fontWeight: '500',
   },
   alert: {
-    padding: '0.6rem 1rem',
-    backgroundColor: '#fde8e8',
-    color: '#d13438',
-    borderRadius: '6px',
-    marginBottom: '1rem',
-    fontSize: '0.88rem',
+    padding: '0.5rem 1rem',
+    backgroundColor: 'var(--c-danger-bg)',
+    color: 'var(--c-danger)',
+    borderRadius: 'var(--radius-sm)',
+    marginBottom: 'var(--sp-4)',
+    fontSize: 'var(--text-base)',
+    fontWeight: '500',
   },
   alertSuccess: {
-    padding: '0.6rem 1rem',
-    backgroundColor: '#e6f9ed',
-    color: '#107c41',
-    borderRadius: '6px',
-    marginBottom: '1rem',
-    fontSize: '0.88rem',
+    padding: '0.5rem 1rem',
+    backgroundColor: 'var(--c-success-bg)',
+    color: 'var(--c-success)',
+    borderRadius: 'var(--radius-sm)',
+    marginBottom: 'var(--sp-4)',
+    fontSize: 'var(--text-base)',
+    fontWeight: '500',
   },
   empty: {
     textAlign: 'center',
-    padding: '3rem 1.5rem',
+    padding: 'var(--sp-12) var(--sp-6)',
   },
   emptyIcon: {
     fontSize: '2.5rem',
-    marginBottom: '0.5rem',
+    marginBottom: 'var(--sp-2)',
     opacity: 0.5,
   },
   emptyText: {
-    fontSize: '1.05rem',
+    fontSize: 'var(--text-lg)',
     fontWeight: '600',
-    color: '#444',
-    margin: '0 0 0.3rem',
+    color: 'var(--c-text-secondary)',
+    margin: '0 0 0.25rem',
   },
   emptyHint: {
-    fontSize: '0.85rem',
-    color: '#999',
+    fontSize: 'var(--text-sm)',
+    color: 'var(--c-text-muted)',
   },
   docList: {
     display: 'flex',
     flexDirection: 'column',
-    gap: '0.5rem',
+    gap: 'var(--sp-2)',
   },
   docItem: {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: '0.8rem 1.2rem',
+    padding: '0.75rem 1.25rem',
   },
   docInfo: {
     display: 'flex',
     alignItems: 'center',
-    gap: '0.8rem',
+    gap: 'var(--sp-3)',
     minWidth: 0,
+    flex: 1,
   },
   docIcon: {
     fontSize: '1.5rem',
@@ -195,19 +198,20 @@ const styles = {
   },
   docMeta: {
     minWidth: 0,
+    flex: 1,
   },
   docName: {
-    fontSize: '0.92rem',
+    fontSize: 'var(--text-base)',
     fontWeight: '600',
-    color: '#1a1a2e',
+    color: 'var(--c-text)',
     whiteSpace: 'nowrap',
     overflow: 'hidden',
     textOverflow: 'ellipsis',
   },
   docDetails: {
-    fontSize: '0.78rem',
-    color: '#888',
-    marginTop: '0.15rem',
+    fontSize: 'var(--text-xs)',
+    color: 'var(--c-text-muted)',
+    marginTop: '0.125rem',
   },
 };
 

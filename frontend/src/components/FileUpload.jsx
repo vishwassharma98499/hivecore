@@ -1,8 +1,5 @@
 import React, { useState, useRef } from 'react';
 
-/**
- * Drag-and-drop file upload component with click-to-browse fallback.
- */
 const FileUpload = ({ onUpload, uploading, accept }) => {
   const [dragOver, setDragOver] = useState(false);
   const fileInputRef = useRef(null);
@@ -20,7 +17,6 @@ const FileUpload = ({ onUpload, uploading, accept }) => {
   };
 
   const handleDragLeave = () => setDragOver(false);
-
   const handleClick = () => fileInputRef.current?.click();
 
   const handleFileSelect = (e) => {
@@ -70,16 +66,16 @@ const FileUpload = ({ onUpload, uploading, accept }) => {
 
 const styles = {
   dropZone: {
-    border: '2px dashed #d0d0d0',
-    borderRadius: '10px',
-    padding: '2rem',
+    border: '2px dashed var(--c-input-border)',
+    borderRadius: 'var(--radius-lg)',
+    padding: 'var(--sp-8)',
     textAlign: 'center',
     cursor: 'pointer',
     transition: 'border-color 0.15s, background 0.15s',
-    backgroundColor: '#fafafa',
+    backgroundColor: 'var(--c-surface-raised)',
   },
   dropZoneActive: {
-    borderColor: '#0078d4',
+    borderColor: 'var(--c-primary)',
     backgroundColor: '#f0f7ff',
   },
   dropZoneUploading: {
@@ -88,20 +84,20 @@ const styles = {
   },
   dropIcon: {
     fontSize: '2rem',
-    marginBottom: '0.5rem',
+    marginBottom: 'var(--sp-2)',
   },
   dropText: {
-    fontSize: '0.9rem',
-    color: '#444',
+    fontSize: 'var(--text-base)',
+    color: 'var(--c-text-secondary)',
     fontWeight: '500',
   },
   dropHint: {
-    fontSize: '0.78rem',
-    color: '#999',
-    marginTop: '0.3rem',
+    fontSize: 'var(--text-xs)',
+    color: 'var(--c-text-muted)',
+    marginTop: 'var(--sp-1)',
   },
   link: {
-    color: '#0078d4',
+    color: 'var(--c-primary)',
     textDecoration: 'underline',
   },
 };

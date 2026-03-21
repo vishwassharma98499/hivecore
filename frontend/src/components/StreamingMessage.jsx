@@ -1,8 +1,5 @@
 import React from 'react';
 
-/**
- * Renders streaming text with a blinking cursor indicator.
- */
 const StreamingMessage = ({ text }) => {
   if (!text) return null;
 
@@ -20,29 +17,28 @@ const styles = {
   container: {
     display: 'flex',
     justifyContent: 'flex-start',
-    marginBottom: '0.75rem',
+    marginBottom: 'var(--sp-3)',
   },
   bubble: {
     maxWidth: '80%',
-    padding: '0.7rem 1rem',
+    padding: '0.625rem 1rem',
     borderRadius: '12px 12px 12px 2px',
     backgroundColor: '#f0f2f5',
-    color: '#1a1a2e',
-    fontSize: '0.9rem',
-    lineHeight: '1.55',
+    color: 'var(--c-text)',
+    fontSize: 'var(--text-base)',
+    lineHeight: '1.6',
     whiteSpace: 'pre-wrap',
     wordBreak: 'break-word',
   },
   cursor: {
     display: 'inline-block',
-    color: '#0078d4',
+    color: 'var(--c-primary)',
     animation: 'blink 1s step-end infinite',
     marginLeft: '1px',
-    fontSize: '0.9rem',
+    fontSize: 'var(--text-base)',
   },
 };
 
-// Inject blink animation
 if (typeof document !== 'undefined') {
   const styleEl = document.createElement('style');
   styleEl.textContent = `@keyframes blink { 50% { opacity: 0; } }`;

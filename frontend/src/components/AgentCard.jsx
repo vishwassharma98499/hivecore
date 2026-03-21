@@ -1,8 +1,5 @@
 import React from 'react';
 
-/**
- * Card displaying an agent with its tools and actions.
- */
 const AgentCard = ({ agent, onRun, onDelete }) => {
   const toolLabels = {
     search_knowledge_base: 'Knowledge Base',
@@ -27,7 +24,7 @@ const AgentCard = ({ agent, onRun, onDelete }) => {
 
       <div style={styles.tools}>
         {agent.tools.map(tool => (
-          <span key={tool} className="badge badge-blue" style={styles.toolBadge}>
+          <span key={tool} className="badge badge-blue">
             {toolLabels[tool] || tool}
           </span>
         ))}
@@ -45,13 +42,14 @@ const AgentCard = ({ agent, onRun, onDelete }) => {
 
 const styles = {
   card: {
-    background: 'white',
-    borderRadius: '10px',
-    boxShadow: '0 1px 4px rgba(0,0,0,0.06)',
-    padding: '1.2rem',
+    background: 'var(--c-surface)',
+    borderRadius: 'var(--radius-lg)',
+    boxShadow: 'var(--shadow-sm)',
+    padding: 'var(--sp-5)',
     display: 'flex',
     flexDirection: 'column',
-    gap: '0.6rem',
+    gap: 'var(--sp-3)',
+    transition: 'box-shadow 0.15s',
   },
   header: {
     display: 'flex',
@@ -59,45 +57,43 @@ const styles = {
     alignItems: 'flex-start',
   },
   name: {
-    fontSize: '1.05rem',
+    fontSize: 'var(--text-lg)',
     fontWeight: '700',
-    color: '#1a1a2e',
+    color: 'var(--c-text)',
     margin: 0,
   },
   deleteBtn: {
     background: 'none',
     border: 'none',
-    color: '#999',
-    fontSize: '0.9rem',
+    color: 'var(--c-text-muted)',
+    fontSize: '0.875rem',
     cursor: 'pointer',
-    padding: '0.1rem 0.3rem',
+    padding: '0.125rem 0.25rem',
     borderRadius: '4px',
+    transition: 'color 0.12s',
   },
   prompt: {
-    fontSize: '0.82rem',
-    color: '#666',
-    lineHeight: '1.4',
+    fontSize: 'var(--text-sm)',
+    color: 'var(--c-text-secondary)',
+    lineHeight: '1.5',
     margin: 0,
   },
   tools: {
     display: 'flex',
     flexWrap: 'wrap',
-    gap: '0.35rem',
-  },
-  toolBadge: {
-    fontSize: '0.72rem',
+    gap: 'var(--sp-2)',
   },
   footer: {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: '0.3rem',
-    paddingTop: '0.5rem',
-    borderTop: '1px solid #f0f0f0',
+    marginTop: 'var(--sp-1)',
+    paddingTop: 'var(--sp-3)',
+    borderTop: '1px solid var(--c-border-light)',
   },
   model: {
-    fontSize: '0.75rem',
-    color: '#999',
+    fontSize: 'var(--text-xs)',
+    color: 'var(--c-text-muted)',
   },
 };
 

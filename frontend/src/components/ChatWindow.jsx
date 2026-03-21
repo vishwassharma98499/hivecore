@@ -2,9 +2,6 @@ import React, { useState, useRef, useEffect } from 'react';
 import StreamingMessage from './StreamingMessage';
 import SourceCitations from './SourceCitations';
 
-/**
- * Reusable chat UI with message list, streaming display, and input box.
- */
 const ChatWindow = ({ messages, sources, isStreaming, streamingText, onSend, placeholder }) => {
   const [input, setInput] = useState('');
   const messagesEndRef = useRef(null);
@@ -47,7 +44,7 @@ const ChatWindow = ({ messages, sources, isStreaming, streamingText, onSend, pla
                 ...(msg.role === 'user' ? styles.userBubble : styles.assistantBubble),
               }}
             >
-              <div style={styles.msgContent}>{msg.content}</div>
+              <div>{msg.content}</div>
             </div>
             {msg.role === 'assistant' && msg.sources && msg.sources.length > 0 && (
               <SourceCitations sources={msg.sources} />
@@ -101,10 +98,10 @@ const styles = {
   messages: {
     flex: 1,
     overflowY: 'auto',
-    padding: '1rem',
+    padding: 'var(--sp-4)',
     display: 'flex',
     flexDirection: 'column',
-    gap: '0.5rem',
+    gap: 'var(--sp-2)',
   },
   empty: {
     flex: 1,
@@ -112,71 +109,72 @@ const styles = {
     flexDirection: 'column',
     alignItems: 'center',
     justifyContent: 'center',
-    color: '#999',
+    color: 'var(--c-text-muted)',
   },
   emptyIcon: {
     fontSize: '2.5rem',
-    marginBottom: '0.5rem',
+    marginBottom: 'var(--sp-2)',
     opacity: 0.5,
   },
   emptyText: {
-    fontSize: '1.1rem',
+    fontSize: 'var(--text-lg)',
     fontWeight: '600',
-    color: '#666',
+    color: 'var(--c-text-secondary)',
   },
   emptyHint: {
-    fontSize: '0.85rem',
-    marginTop: '0.3rem',
+    fontSize: 'var(--text-sm)',
+    marginTop: 'var(--sp-1)',
   },
   msgRow: {
-    marginBottom: '0.25rem',
+    marginBottom: 'var(--sp-1)',
   },
   bubble: {
     maxWidth: '80%',
-    padding: '0.7rem 1rem',
-    borderRadius: '12px',
-    fontSize: '0.9rem',
-    lineHeight: '1.55',
+    padding: '0.625rem 1rem',
+    borderRadius: 'var(--radius-xl)',
+    fontSize: 'var(--text-base)',
+    lineHeight: '1.6',
     whiteSpace: 'pre-wrap',
     wordBreak: 'break-word',
   },
   userBubble: {
     marginLeft: 'auto',
-    backgroundColor: '#0078d4',
+    backgroundColor: 'var(--c-primary)',
     color: 'white',
     borderRadius: '12px 12px 2px 12px',
   },
   assistantBubble: {
     backgroundColor: '#f0f2f5',
-    color: '#1a1a2e',
+    color: 'var(--c-text)',
     borderRadius: '12px 12px 12px 2px',
   },
-  msgContent: {},
   inputArea: {
     display: 'flex',
-    gap: '0.5rem',
+    gap: 'var(--sp-2)',
     padding: '0.75rem 1rem',
-    borderTop: '1px solid #e8e8e8',
-    backgroundColor: 'white',
+    borderTop: '1px solid var(--c-border)',
+    backgroundColor: 'var(--c-surface)',
   },
   input: {
     flex: 1,
-    padding: '0.6rem 0.8rem',
-    border: '1px solid #d0d0d0',
-    borderRadius: '8px',
-    fontSize: '0.9rem',
+    padding: '0.5rem 0.75rem',
+    border: '1px solid var(--c-input-border)',
+    borderRadius: 'var(--radius-md)',
+    fontSize: 'var(--text-base)',
     outline: 'none',
+    transition: 'border-color 0.15s, box-shadow 0.15s',
   },
   sendBtn: {
-    padding: '0.6rem 1rem',
-    backgroundColor: '#0078d4',
+    padding: '0.5rem 1rem',
+    backgroundColor: 'var(--c-primary)',
     color: 'white',
     border: 'none',
-    borderRadius: '8px',
+    borderRadius: 'var(--radius-md)',
     fontSize: '1rem',
     fontWeight: '700',
     cursor: 'pointer',
     minWidth: '44px',
+    transition: 'background-color 0.15s',
   },
   sendBtnDisabled: {
     opacity: 0.4,
