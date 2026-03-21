@@ -1,13 +1,13 @@
 {
   "files": {
-    "main.css": "/hivecore/static/css/main.bce12ac1.css",
-    "main.js": "/hivecore/static/js/main.60dc52a7.js",
+    "main.css": "/hivecore/static/css/main.d09ae630.css",
+    "main.js": "/hivecore/static/js/main.9401c27a.js",
     "index.html": "/hivecore/index.html",
-    "main.bce12ac1.css.map": "/hivecore/static/css/main.bce12ac1.css.map",
-    "main.60dc52a7.js.map": "/hivecore/static/js/main.60dc52a7.js.map"
+    "main.d09ae630.css.map": "/hivecore/static/css/main.d09ae630.css.map",
+    "main.9401c27a.js.map": "/hivecore/static/js/main.9401c27a.js.map"
   },
   "entrypoints": [
-    "static/css/main.bce12ac1.css",
-    "static/js/main.60dc52a7.js"
+    "static/css/main.d09ae630.css",
+    "static/js/main.9401c27a.js"
   ]
 }
